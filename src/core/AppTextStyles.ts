@@ -11,7 +11,11 @@ export const appTextStyles = StyleSheet.create({
     whiteMedium18: {fontSize: 18, color: appColors.white, fontWeight: 'medium',},
     whiteNormal18: {fontSize: 18, color: appColors.white, fontWeight: 'normal',},
 
+    whiteMedium12: {fontSize: 12, color: appColors.white, fontWeight: 'medium',},
+
     redNormal12: {fontSize: 12, color: appColors.red, fontWeight: 'normal',},
+
+    grayMedium18: {fontSize: 18, color: appColors.gray, fontWeight: 'medium',},
 
     blueSemiBold20: {fontSize: 20, color: appColors.blue, fontWeight: 'semibold',},
 })

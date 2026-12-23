@@ -10,8 +10,10 @@ import {
     SafeAreaProvider, SafeAreaView,
 } from 'react-native-safe-area-context';
 import {GestureHandlerRootView} from "react-native-gesture-handler";
-import {NavigationContainer} from "@react-navigation/native";
 import RootNavigation from "@/RootNavigation.tsx";
+import {Provider} from "react-redux";
+import {appStore} from "@/AppStore.ts";
+import Toast from "react-native-toast-message";
 
 // jsx -> java script xml
 
@@ -19,21 +21,29 @@ function App() {
     const isDarkMode = useColorScheme() === 'dark';
 
     return (
-        <GestureHandlerRootView>
-            <SafeAreaProvider>
-                <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'}/>
-                <AppContent/>
-            </SafeAreaProvider>
-        </GestureHandlerRootView>
+        <Provider store={appStore}>
+            <GestureHandlerRootView>
+                <SafeAreaProvider>
+                    <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'}/>
+                    <AppContent/>
+                </SafeAreaProvider>
+            </GestureHandlerRootView>
+        </Provider>
+
 
     );
 }
 
 function AppContent() {
     return (
-        <SafeAreaView style={{flex: 1}}>
+        <>
+            <SafeAreaView style={{flex: 1}}>
                 <RootNavigation/>
-        </SafeAreaView>
+            </SafeAreaView>
+            <Toast/>
+        </>
+
     );
 }
+
 export default App;

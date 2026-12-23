@@ -4,11 +4,11 @@ import {apiClient} from "@/core/ApiClient.ts";
 
 
 export async function getCategories(): Promise<Category[]> {
-    const response = await apiClient.get<CategoriesResponse>("categories")
+    const response = await apiClient.get<CategoriesResponse>("v1/categories")
     return response.data.data;
 }
 
 export async function getProducts(): Promise<Product[]> {
-    const response = await apiClient.get<ProductsResponse>("products")
+    const response = await apiClient.get<ProductsResponse>("v1/products")
     return response.data.data;
 }

@@ -1,14 +1,14 @@
-import {ActivityIndicator, FlatList, Image, StyleSheet, Text, View} from "react-native";
+import {FlatList, Image, StyleSheet, Text, View} from "react-native";
 import {Category} from "@/features/commerce/models/categories_response/CategoriesResponse.ts";
 import {appTextStyles} from "@/core/AppTextStyles.ts";
 import {useEffect, useState} from "react";
 import {getCategories} from "@/features/commerce/api/HomeApis.ts";
+import CategoriesShimmer from "./CategoriesShimmer.tsx";
 
 export default function CategoriesSection() {
     const [categories, setCategories] = useState<Category[]>([]);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     useEffect(() => {
-        setLoading(true);
         getCategories()
             .then((loadedCategories) => {
                 setCategories(loadedCategories)
@@ -32,7 +32,7 @@ export default function CategoriesSection() {
                 {/* eslint-disable-next-line react-native/no-inline-styles */}
                 <Text style={{...appTextStyles.darkBlueNormal12, textDecorationLine: 'underline'}}>View all</Text>
             </View>
-            {loading ? <ActivityIndicator/> : <FlatList data={cateogryPairs}
+            {loading ? <CategoriesShimmer/> : <FlatList data={cateogryPairs}
                                                         showsHorizontalScrollIndicator={false}
                                                         keyExtractor={(item, index) => index.toString()}
                                                         horizontal={true}
