@@ -1,5 +1,6 @@
 import {Image, ImageSourcePropType, View} from "react-native";
 import HomeTab from "./tabs/home_tab/HomeTab.tsx";
+import WishlistScreen from "@/features/wishlist/screens/WishlistScreen.tsx";
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {appColors} from "@/core/AppColors.ts";
 import {useEffect} from "react";
@@ -46,7 +47,7 @@ export default function MainTabsScreen() {
         <Tab.Screen name={"Categories"} component={HomeTab} options={{
             tabBarIcon: ({focused}) => <TabIcon focused={focused} imageSource={require("@assets/ic_cart.png")}/>
         }}/>
-        <Tab.Screen name={"WishList"} component={HomeTab} options={{
+        <Tab.Screen name={"WishList"} component={WishlistScreen} options={{
             tabBarIcon: ({focused}) => <TabIcon focused={focused}
                                                 imageSource={require("@assets/ic_wishlist.png")}/>
         }}/>
